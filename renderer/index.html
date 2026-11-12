@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'"
+    />
+    <title>Tashayun</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tashayun</h1>
+      <p>Cloud station for your files. Preview first, then confirm.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Mirror a folder</h2>
+        <p class="hint">Makes the destination match the source. This preview changes nothing.</p>
+
+        <div class="row">
+          <button id="pick-source">Choose source folder</button>
+          <span id="source" class="path">Not chosen</span>
+        </div>
+        <div class="row">
+          <button id="pick-dest">Choose destination folder</button>
+          <span id="dest" class="path">Not chosen</span>
+        </div>
+        <div class="row">
+          <button id="preview" class="primary" disabled>Preview</button>
+        </div>
+
+        <div id="preview-message" class="message" hidden></div>
+        <div id="preview-result" hidden>
+          <div id="delete-warning" class="warning" hidden></div>
+          <div class="counts">
+            <div><strong id="count-copy">0</strong><span>to copy</span></div>
+            <div><strong id="count-update">0</strong><span>to update</span></div>
+            <div><strong id="count-delete">0</strong><span>to delete</span></div>
+            <div><strong id="count-same">0</strong><span>unchanged</span></div>
+          </div>
+          <ul id="file-list"></ul>
+          <p class="hint">Dry run only. Nothing was changed. Copying files is the next feature.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Check a pipeline</h2>
+        <p class="hint">Shows the order the steps would run in. Runs nothing.</p>
+        <div class="row">
+          <button id="pick-pipeline">Open pipeline file</button>
+          <span id="pipeline-file" class="path">Not chosen</span>
+        </div>
+        <div id="pipeline-message" class="message" hidden></div>
+        <ol id="pipeline-list"></ol>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

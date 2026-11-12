@@ -2,14 +2,17 @@
   "name": "tashayun",
   "version": "0.0.1",
   "description": "Tasha Yun: encrypted folder sync and backup across local disks, SSH and S3, in ordered steps",
-  "main": "dist/cli.js",
+  "main": "dist-electron/electron/main.js",
   "directories": {
     "example": "examples",
     "test": "tests"
   },
   "scripts": {
     "test": "vitest run",
-    "build": "tsc"
+    "build": "tsc",
+    "build:gui": "tsc -p tsconfig.electron.json",
+    "gui": "npm run build:gui && electron .",
+    "dist": "npm run build:gui && node scripts/stage-app.mjs && electron-builder --projectDir app-stage --config electron-builder.yml --linux deb AppImage --publish never"
   },
   "repository": {
     "type": "git",
@@ -37,6 +40,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "electron": "^45.3.1",
+    "electron-builder": "^26.18.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
   }

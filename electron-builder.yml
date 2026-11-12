@@ -1,0 +1,16 @@
+appId: com.realienlabs.tashayun
+productName: Tashayun
+directories:
+  output: ../release
+linux:
+  target:
+    - deb
+    - AppImage
+  category: Utility
+  # TODO: put a real contact address here before publishing
+  maintainer: "RealienLabs <noreply@example.com>"
+  synopsis: Folder sync and backup in ordered steps
+publish:
+  provider: github
+  owner: RealienLabs
+  repo: tashayun

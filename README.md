@@ -57,3 +57,16 @@ tashayun uses your own SSH and AWS logins. It never stores or transmits credenti
 ## License
 
 MIT
+
+## Desktop app (early preview)
+
+A first desktop window is included. It can preview a mirror between two folders and check a pipeline file. It does not copy anything yet.
+
+    npm install
+    npm run gui
+
+Build the Ubuntu installers (.deb and AppImage) into `release/`:
+
+    npm run dist
+
+Pushing a version tag such as `v0.1.0` makes GitHub build the installers and attach them to a release. See [docs/ROADMAP.md](docs/ROADMAP.md) for the planned parts.
